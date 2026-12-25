@@ -82,6 +82,8 @@ implemented: `wavelength/NOTES.md`.
 
 Code: MIT — see [LICENSE](LICENSE). The cards are CC0 and the QR code library is MIT, as listed above.
 
+Found a problem? [Open an issue](https://github.com/duntik/tizen_game_wavelength/issues/new/choose) — please include your TV model and app version.
+
 ---
 
 ## Русский
@@ -148,3 +150,5 @@ Party Hub (`party/server.py`) на компьютере в домашней се
 ### Лицензия
 
 Код — MIT, см. [LICENSE](LICENSE). Карточки — CC0, библиотека QR-кодов — MIT, как указано выше.
+
+Нашли проблему? [Откройте issue](https://github.com/duntik/tizen_game_wavelength/issues/new/choose) — укажите, пожалуйста, модель телевизора и версию приложения.

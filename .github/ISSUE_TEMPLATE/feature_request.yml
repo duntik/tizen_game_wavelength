@@ -1,0 +1,21 @@
+name: Feature request
+description: An idea to make Same Wavelength better.
+title: "[Idea]: Same Wavelength — "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Got an idea for **Same Wavelength**? We'd love to hear it. Russian is fine too — можно писать по-русски.
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help?
+    validations:
+      required: false
