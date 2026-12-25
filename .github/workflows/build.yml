@@ -1,15 +1,19 @@
 # Builds the game for Samsung TVs: dist/SameWavelength.tpk (C# app with its own game server inside: phones
-# connect to the TV itself) and dist/SameWavelength.wgt (web app). A pushed tag v* (e.g. v1.0.0) also publishes
-# the GitHub Release with both files attached; a release made by hand gets them attached too.
+# connect to the TV itself) and dist/SameWavelength.wgt (web app). Publishing a GitHub Release (tag v*, e.g.
+# v1.0.0) attaches both files to it; only that one job touches the release (no tag-push trigger, so two
+# runs can never upload or --clobber the same assets at once).
 name: build
 
 on:
   push:
     branches: [main]
-    tags: ["v*"]
   workflow_dispatch:
   release:
     types: [published]
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -49,20 +53,6 @@ jobs:
         with:
           name: SameWavelength
           path: dist/*
-      - name: Release (tag v*)
-        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
-        run: |
-          VER="${TAG#v}"
-          awk -v v="$VER" '/^## /{p = index($0, "[" v "]") || index($0, " " v)} p' wavelength/CHANGELOG.md > notes.md 2>/dev/null || true
-          [ -s notes.md ] || echo "Same Wavelength $VER" > notes.md
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist/* --clobber
-          else
-            gh release create "$TAG" dist/* --title "Same Wavelength $VER" --notes-file notes.md --verify-tag
-          fi
       - name: Attach to the release
         if: github.event_name == 'release'
         env:
